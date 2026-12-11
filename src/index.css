@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-page: #f6f7f9;
+    --bg-block: #ffffff;
+    --bg-subtle: #f1f3f6;
+    --bg-header: rgba(255, 255, 255, 0.9);
+    --border-line: #e3e6ed;
+    --border-strong: #cbd2df;
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.1);
+  }
+
+  html.dark {
+    --bg-page: #0a0c10;
+    --bg-block: #11141b;
+    --bg-subtle: #171b24;
+    --bg-header: rgba(10, 12, 16, 0.88);
+    --border-line: #222734;
+    --border-strong: #31384a;
+    --text-primary: #f3f4f6;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8b95a7;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Minimalist clean block surfaces */
+.surface-card {
+  background-color: var(--bg-block);
+  border: 1px solid var(--border-line);
+}
+
+.surface-header {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-line);
+  backdrop-filter: blur(12px);
+}
+
+.surface-solid {
+  background-color: var(--bg-block);
+  border: 1px solid var(--border-line);
+}
+
+.surface-nested {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+}
+
+.section-block {
+  background-color: var(--bg-block);
+  border: 1px solid var(--border-line);
+  border-radius: 1.25rem;
+}
+
+.text-main {
+  color: var(--text-primary);
+}
+
+.text-sub {
+  color: var(--text-secondary);
+}
+
+.text-dim {
+  color: var(--text-muted);
+}
+
+/* Hide scrollbar for horizontal pill bars on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile-friendly thick slider track & thumb */
+input[type="range"] {
+  accent-color: #0284c7;
+  cursor: pointer;
+  height: 28px;
+}
+html.dark input[type="range"] {
+  accent-color: #38bdf8;
+}
+
+/* Clean minimal scrollbars on desktop */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+.katex {
+  font-size: 1.02em !important;
+}
